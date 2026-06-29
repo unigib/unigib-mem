@@ -6,6 +6,8 @@
     --addr-cold: #451a1a;
     --data-hot: #06b6d4; 
     --data-cold: #162e3d;
+    --uni-navy: #002f6c;     
+    --uni-gold: #d4af37;     
 }
 
 body {
@@ -13,60 +15,123 @@ body {
     background-color: var(--bg-dark);
     color: #f1f5f9;
     margin: 0;
-    padding: 20px;
+    padding: 30px;
     display: flex;
     justify-content: center;
 }
 
+/* Scaled up the global layout from 860px to 1020px */
 .bus-system {
-    width: 860px;
+    width: 1020px;
     background: #0b0f19;
     border: 1px solid var(--border-color);
-    padding: 20px;
-    border-radius: 10px;
+    padding: 30px;
+    border-radius: 12px;
     box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
 }
 
-header h1 { font-size: 1.3rem; margin: 0; color: #38bdf8; }
-header p { font-size: 0.8rem; color: #94a3b8; margin: 4px 0 20px 0; }
+/* University of Gibraltar Branded Header Styles */
+.gibraltar-header {
+    border-bottom: 2px solid var(--uni-gold);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+    position: relative;
+}
 
-.workspace { display: flex; gap: 20px; }
-.control-panel { width: 280px; display: flex; flex-direction: column; gap: 12px; }
+.brand-badge {
+    position: absolute;
+    top: -5px;
+    right: 0;
+    background: linear-gradient(135deg, var(--uni-navy) 0%, #001f4d 100%);
+    color: #ffffff;
+    border: 1px solid var(--uni-gold);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.brand-subtext {
+    font-size: 0.85rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--uni-gold) !important;
+    margin: -14px 0 16px 0 !important;
+    font-weight: 600;
+}
+
+header h1 { font-size: 1.6rem; margin: 0; color: #38bdf8; }
+header p { font-size: 0.95rem; color: #94a3b8; margin: 6px 0 20px 0; }
+
+.workspace { display: flex; gap: 30px; }
+.control-panel { width: 310px; display: flex; flex-direction: column; gap: 16px; }
 
 .input-card, .action-card {
     background: var(--panel-bg);
     border: 1px solid var(--border-color);
-    padding: 12px;
-    border-radius: 6px;
+    padding: 16px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.input-card h3, .action-card h3 { font-size: 0.85rem; margin: 0; text-transform: uppercase; color: #cbd5e1; letter-spacing: 0.03em; }
+.input-card label { font-size: 0.8rem; color: #94a3b8; }
+
+.select-group {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
-.input-card h3, .action-card h3 { font-size: 0.75rem; margin: 0; text-transform: uppercase; color: #cbd5e1; }
-.input-card label { font-size: 0.7rem; color: #94a3b8; }
-
-input {
-    padding: 8px; background: #070a13; border: 1px solid var(--border-color);
-    border-radius: 4px; color: white; font-family: monospace; font-size: 1rem; font-weight: bold;
+.select-group label { font-size: 0.8rem; color: #94a3b8; }
+select {
+    padding: 10px; background: #070a13; border: 1px solid var(--border-color);
+    border-radius: 6px; color: white; font-family: monospace; font-size: 0.9rem;
 }
 
-.btn-row { display: flex; gap: 8px; }
-.btn { flex: 1; padding: 10px; font-weight: bold; border-radius: 4px; border: none; cursor: pointer; color: white; font-size: 0.8rem; }
+input {
+    padding: 10px; background: #070a13; border: 1px solid var(--border-color);
+    border-radius: 6px; color: white; font-family: monospace; font-size: 1.1rem; font-weight: bold;
+}
+
+.btn-row { display: flex; gap: 10px; margin-top: 4px; }
+.btn { flex: 1; padding: 12px; font-weight: bold; border-radius: 6px; border: none; cursor: pointer; color: white; font-size: 0.9rem; }
 .btn-read { background: #0284c7; }
 .btn-read:hover { background: #06b6d4; }
 .btn-write { background: #16a34a; }
 .btn-write:hover { background: #22c55e; }
 
-.bus-monitor { background: #070a13; border: 1px dashed #334155; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 0.75rem; }
-.bus-monitor h4 { margin: 0 0 6px 0; color: #fbbf24; font-size: 0.7rem; text-transform: uppercase; }
-.bus-monitor p { margin: 4px 0; }
+.btn-reset {
+    background: #7f1d1d;
+    border: 1px solid #b91c1c;
+    color: #fca5a5;
+    padding: 10px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    margin-top: 4px;
+}
+.btn-reset:hover {
+    background: #b91c1c;
+    color: white;
+    box-shadow: 0 0 10px rgba(185, 28, 28, 0.4);
+}
+
+/* Enlarged bus monitor layout typography for easier reading */
+.bus-monitor { background: #070a13; border: 1px dashed #334155; padding: 14px; border-radius: 8px; font-family: monospace; font-size: 0.85rem; }
+.bus-monitor h4 { margin: 0 0 8px 0; color: #fbbf24; font-size: 0.8rem; text-transform: uppercase; }
+.bus-monitor p { margin: 8px 0; line-height: 1.4; }
 .lbl-addr { color: var(--addr-hot); }
 .lbl-data { color: var(--data-hot); }
 
-.canvas-panel { flex: 1; background: #020408; border-radius: 6px; border: 1px solid var(--border-color); cursor: pointer; }
+.canvas-panel { flex: 1; background: #020408; border-radius: 8px; border: 1px solid var(--border-color); }
 canvas { display: block; }
 
-/* Memory Inspector Modal CSS Panels */
+/* Memory Inspector Modal Panels */
 .modal-overlay {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -82,10 +147,10 @@ canvas { display: block; }
     background: #111625;
     border: 1px solid #334155;
     width: 90%;
-    max-width: 580px;
+    max-width: 640px;
     height: 80vh;
-    border-radius: 8px;
-    padding: 20px;
+    border-radius: 10px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
 }
@@ -95,34 +160,34 @@ canvas { display: block; }
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #1e293b;
-    padding-bottom: 10px;
+    padding-bottom: 12px;
 }
-.modal-header h2 { font-size: 1.1rem; color: #10b981; margin: 0; text-transform: uppercase; }
-.btn-close { background: none; border: none; color: #94a3b8; font-size: 1.6rem; cursor: pointer; }
+.modal-header h2 { font-size: 1.2rem; color: #10b981; margin: 0; text-transform: uppercase; }
+.btn-close { background: none; border: none; color: #94a3b8; font-size: 1.8rem; cursor: pointer; }
 .btn-close:hover { color: white; }
 
-.modal-search-row { margin: 12px 0; }
-.modal-search-row input { width: 100%; box-sizing: border-box; }
+.modal-search-row { margin: 16px 0; }
+.modal-search-row input { width: 100%; box-sizing: border-box; padding: 10px; background: #070a13; border: 1px solid #334155; color: white; font-family: monospace; font-size: 1rem;}
 
 .modal-grid-viewport {
     flex: 1;
     overflow-y: auto;
     background: #070a13;
     border: 1px solid #1e293b;
-    border-radius: 4px;
-    padding: 10px;
+    border-radius: 6px;
+    padding: 12px;
     font-family: monospace;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    gap: 8px;
     align-content: start;
 }
 
 .modal-cell-node {
     background: #111625;
     border: 1px solid #1e293b;
-    padding: 4px 6px;
+    padding: 6px 10px;
     border-radius: 4px;
     display: flex;
     justify-content: space-between;
@@ -133,23 +198,3 @@ canvas { display: block; }
 .modal-cell-node.has-data { border-color: #10b981; background: #064e3b; }
 .modal-cell-node.has-data .m-val { color: #34d399; }
 .modal-cell-node.search-match { border-color: #fbbf24 !important; background: #78350f !important; }
-
-/* Master Reset Button Configuration styling */
-.btn-reset {
-    background: #7f1d1d;
-    border: 1px solid #b91c1c;
-    color: #fca5a5;
-    padding: 8px;
-    font-weight: bold;
-    font-family: inherit;
-    font-size: 0.75rem;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.1s ease;
-}
-
-.btn-reset:hover {
-    background: #b91c1c;
-    color: white;
-    box-shadow: 0 0 10px rgba(185, 28, 28, 0.4);
-}
