@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3-to-8 DEMUX 2D Memory Matrix Subsystem</title>
+    <link rel="stylesheet" href="demux.css">
+</head>
+<body>
+    <main class="system-container">
+        <h1>Silicon DEMUX & 2D Memory Matrix Simulator</h1>
+        <p class="subtitle">Toggle pins and trigger the clock to see how a 3-to-8 DEMUX decodes memory rows in a 64-byte matrix.</p>
+
+        <!-- Hardware Control Deck -->
+        <section class="control-deck">
+            <div class="deck-card address-card">
+                <h3>1. Row Address Bus ($A_2 A_1 A_0$)</h3>
+                <div class="pins-row">
+                    <div class="pin-block">
+                        <label>A₂ (MSB)</label>
+                        <button class="pin-btn" id="pinA2" data-state="0">0</button>
+                    </div>
+                    <div class="pin-block">
+                        <label>A₁</label>
+                        <button class="pin-btn" id="pinA1" data-state="0">0</button>
+                    </div>
+                    <div class="pin-block">
+                        <label>A₀ (LSB)</label>
+                        <button class="pin-btn" id="pinA0" data-state="0">0</button>
+                    </div>
+                </div>
+                <div class="bus-readout">Row Index: <span id="rowIdxBin">000</span>₂ (Row <span id="rowIdxDec">0</span>)</div>
+            </div>
+
+            <div class="deck-card execution-card">
+                <h3>2. Data & Clock Control</h3>
+                <div class="exec-inputs">
+                    <div class="input-group">
+                        <label for="dataInput">Hex Byte:</label>
+                        <input type="text" id="dataInput" maxlength="2" value="A1">
+                    </div>
+                    <div class="input-group">
+                        <label for="colInput">Column Select:</label>
+                        <input type="number" id="colInput" min="0" max="7" value="0">
+                    </div>
+                </div>
+                <button id="btnClock" class="btn btn-clock">Pulse Clock Enable (CLK EN)</button>
+            </div>
+        </section>
+
+        <!-- Hardware Workspace Layout -->
+        <section class="hardware-grid-workspace">
+            <!-- Left Panel: 3-to-8 Line Decoder Unit -->
+            <div class="decoder-bay">
+                <h3>3:8 DEMUX Decoder Lines</h3>
+                <div class="decoder-lines">
+                    <div class="dec-line" id="decLine0">L₀: ~A₂ · ~A₁ · ~A₀</div>
+                    <div class="dec-line" id="decLine1">L₁: ~A₂ · ~A₁ ·  A₀</div>
+                    <div class="dec-line" id="decLine2">L₂: ~A₂ ·  A₁ · ~A₀</div>
+                    <div class="dec-line" id="decLine3">L₃: ~A₂ ·  A₁ ·  A₀</div>
+                    <div class="dec-line" id="decLine4">L₄:  A₂ · ~A₁ · ~A₀</div>
+                    <div class="dec-line" id="decLine5">L₅:  A₂ · ~A₁ ·  A₀</div>
+                    <div class="dec-line" id="decLine6">L₆:  A₂ ·  A₁ · ~A₀</div>
+                    <div class="dec-line" id="decLine7">L₇:  A₂ ·  A₁ ·  A₀</div>
+                </div>
+            </div>
+
+            <!-- Right Panel: 2D Memory Array (8x8 Grid) -->
+            <div class="memory-matrix-bay">
+                <div class="col-headers">
+                    <div>C₀</div><div>C₁</div><div>C₂</div><div>C₃</div>
+                    <div>C₄</div><div>C₅</div><div>C₆</div><div>C₇</div>
+                </div>
+                <div id="memoryMatrixGrid" class="matrix-grid"></div>
+            </div>
+        </section>
+    </main>
+    <script src="system.js"></script>
+</body>
+</html>

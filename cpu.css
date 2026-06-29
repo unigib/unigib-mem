@@ -1,0 +1,95 @@
+:root {
+    --bg-dark: #020617;
+    --panel-bg: #0f172a;
+    --border-grey: #1e293b;
+    --wire-gold: #fbbf24;
+    --cpu-cyan: #06b6d4;
+    --pc-purple: #a855f7;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    background-color: var(--bg-dark);
+    color: #f8fafc;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.cpu-container {
+    width: 680px;
+    background: #1e293b;
+    border: 1px solid var(--border-grey);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+}
+
+h1 { font-size: 1.35rem; margin: 0; color: #38bdf8; text-align: center; }
+.subtitle { font-size: 0.8rem; color: #94a3b8; text-align: center; margin-bottom: 15px; }
+h3 { font-size: 0.85rem; margin: 12px 0 6px 0; color: #cbd5e1; text-transform: uppercase; }
+
+.cpu-hardware-bay { display: flex; gap: 12px; margin-bottom: 12px; }
+.hardware-block { flex: 1; background: var(--panel-bg); padding: 12px; border-radius: 8px; border: 1px solid var(--border-grey); }
+
+.reg-row { display: flex; gap: 8px; margin-top: 6px; }
+.reg-box { flex: 1; background: #020617; padding: 6px; border-radius: 6px; text-align: center; border-left: 3px solid var(--cpu-cyan); }
+.pc-box { border-left-color: var(--pc-purple); }
+.ir-box { border-left-color: #f43f5e; }
+.reg-box label { display: block; font-size: 0.6rem; color: #64748b; margin-bottom: 2px; }
+.reg-val { font-family: monospace; font-size: 1.15rem; font-weight: bold; }
+.decoder-text { font-size: 0.65rem; color: #f43f5e; font-family: monospace; margin-top: 2px; }
+
+.btn-tiny { padding: 2px 6px; font-size: 0.65rem; background: #475569; color: white; margin-top: 4px; }
+.alu-display { background: #020617; padding: 4px; text-align: center; font-family: monospace; font-size: 0.8rem; margin-bottom: 4px; border-radius: 4px; }
+.alu-actions { display: flex; gap: 4px; }
+
+.control-bus-matrix { background: var(--panel-bg); padding: 12px; border-radius: 8px; }
+.bus-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+.btn { padding: 6px 10px; font-size: 0.75rem; font-weight: bold; border-radius: 4px; cursor: pointer; border: none; }
+.btn-bus { background: #334155; color: #e2e8f0; }
+.btn-shortcut { background: #0369a1; color: white; grid-column: span 2; border: 1px solid #0284c7; }
+.btn-alu { background: #16a34a; color: white; flex: 1; }
+.btn-sub { background: #ea580c; }
+.btn-inject { background: #2563eb; color: white; }
+
+.bus-monitor { background: #020617; border: 1px dashed var(--wire-gold); padding: 10px; border-radius: 6px; margin: 12px 0; }
+.monitor-line { font-family: monospace; font-size: 0.85rem; color: var(--wire-gold); }
+.manual-injector { display: flex; gap: 6px; margin-top: 6px; }
+.manual-injector input { width: 60px; padding: 4px; background: #1e293b; border: 1px solid var(--border-grey); color: white; font-family: monospace; text-align: center; }
+
+.grid { display: grid; grid-template-columns: repeat(8, 76px); gap: 5px; }
+.cell { height: 42px; background-color: #020617; border: 1px solid var(--border-grey); display: flex; flex-direction: column; border-radius: 4px; cursor: pointer; }
+.cell .addr-header { background: #0f172a; font-size: 0.55rem; color: #475569; text-align: center; }
+.cell .val-lmc { flex: 1; display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 1rem; color: #e2e8f0; }
+
+/* Dynamic Hardware Tracking Highlighting Rings */
+.cell.pc-highlight { border-color: var(--pc-purple); box-shadow: 0 0 4px var(--pc-purple); }
+.cell.pointer-active { border-color: var(--cpu-cyan); }
+.cell.pointer-active .addr-header { background: var(--cpu-cyan); color: #020617; font-weight: bold; }
+
+.pc-btn-group {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.btn-tiny {
+    padding: 2px 6px;
+    font-size: 0.65rem;
+    background: #475569;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.btn-danger {
+    background: #ef4444;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+}

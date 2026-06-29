@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual LMC Core CPU Architecture Sandbox</title>
+    <link rel="stylesheet" href="cpu.css">
+</head>
+<body>
+    <main class="cpu-container">
+        <h1>Manual LMC Architecture Core Sandbox</h1>
+        <p class="subtitle">Manually step through the Fetch-Decode-Execute cycle using genuine LMC instructions.</p>
+
+        <!-- CPU Register Bay Matrix -->
+        <section class="cpu-hardware-bay">
+            <div class="hardware-block register-file">
+                <h3>Control Unit & Registers</h3>
+                <div class="reg-row">
+                    <!-- Locate the PC (Program Counter) div inside your HTML file and update its contents: -->
+<div class="reg-box pc-box">
+    <label>PC (Program Counter)</label>
+    <span id="regPC" class="reg-val">00</span>
+    <div class="pc-btn-group">
+        <button id="btnIncPC" class="btn btn-tiny">PC + 1</button>
+        <button id="btnResetLmc" class="btn btn-tiny btn-danger">Reset</button>
+    </div>
+</div>
+                    <div class="reg-box ir-box">
+                        <label>IR (Instruction Reg)</label>
+                        <span id="regIR" class="reg-val">000</span>
+                        <div id="irDecoder" class="decoder-text">OP: --- (DAT)</div>
+                    </div>
+                </div>
+                <div class="reg-row">
+                    <div class="reg-box">
+                        <label>ACC (Accumulator)</label>
+                        <span id="regACC" class="reg-val">000</span>
+                    </div>
+                    <div class="reg-box">
+                        <label>ADDR (Address Pointer)</label>
+                        <span id="regADDR" class="reg-val">00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mathematical Core Core Block -->
+            <div class="hardware-block alu-block">
+                <h3>Arithmetic Unit (ALU)</h3>
+                <div class="alu-display">ACC: <span id="aluAccVal">000</span></div>
+                <div class="alu-display">Bus: <span id="aluBusVal">000</span></div>
+                <div class="alu-actions">
+                    <button id="btnAluAdd" class="btn btn-alu">Pulse ADD Core</button>
+                    <button id="btnAluSub" class="btn btn-alu btn-sub">Pulse SUB Core</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Control Signal Routing Matrix -->
+        <section class="control-bus-matrix">
+            <h3>Hardware Gate Signal Controls</h3>
+            <div class="bus-actions">
+                <button id="btnMemToBus" class="btn btn-bus">RAM [ADDR] &rarr; Data Bus</button>
+                <button id="btnBusToMem" class="btn btn-bus">Data Bus &rarr; RAM [ADDR]</button>
+                <button id="btnAccToMem" class="btn btn-shortcut">ACC &rarr; RAM [ADDR] (STA Shortcut)</button>
+                <button id="btnBusToAcc" class="btn btn-bus">Data Bus &rarr; ACC</button>
+                <button id="btnAccToBus" class="btn btn-bus">ACC &rarr; Data Bus</button>
+                <button id="btnBusToAddr" class="btn btn-bus">Data Bus [Operand] &rarr; ADDR</button>
+                <button id="btnBusToIR" class="btn btn-bus">Data Bus &rarr; IR</button>
+                <button id="btnPctoAddr" class="btn btn-bus">PC &rarr; ADDR (Fetch Cycle)</button>
+            </div>
+        </section>
+
+        <!-- System Core Wire Intercept Console -->
+        <section class="bus-monitor">
+            <div class="monitor-line">
+                <strong>Active Shared Data Bus Line Value:</strong> 
+                <span id="sharedDataBus">000</span>
+            </div>
+            <div class="manual-injector">
+                <input type="number" id="manualInput" min="0" max="999" value="505">
+                <button id="btnInject" class="btn btn-inject">Inject Value onto Bus</button>
+            </div>
+        </section>
+
+        <!-- 64-Cell Decimal Memory Space Viewport -->
+        <h3>LMC Shared Memory Grid Space [00 - 63]</h3>
+        <section id="memoryGrid" class="grid"></section>
+    </main>
+    <script src="cpu.js"></script>
+</body>
+</html>

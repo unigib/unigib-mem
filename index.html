@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>16-Bit Address & 8-Bit Data Bus Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="bus-system">
+        <header>
+            <h1>16-Bit Address & 8-Bit Data Bus Simulator</h1>
+            <p>Enter coordinates, input values, and pulse commands. Click on the green 64KB RAM Subsystem block to view the live memory map.</p>
+        </header>
+
+        <div class="workspace">
+            <!-- Left Control Column Dashboard Panel -->
+            <section class="control-panel">
+                <div class="input-card">
+                    <h3>1. Target Memory Location</h3>
+                    <label for="addressInput">16-Bit Address (Hex, 0000-FFFF):</label>
+                    <input type="text" id="addressInput" maxlength="4" value="0A12">
+                </div>
+
+                <div class="input-card">
+                    <h3>2. Data Buffer</h3>
+                    <label for="dataInput">8-Bit Data Byte (Hex, 00-FF):</label>
+                    <input type="text" id="dataInput" maxlength="2" value="A5">
+                </div>
+
+                
+<div class="action-card">
+    <h3>3. Bus Commands</h3>
+    <div class="btn-row">
+        <button id="btnRead" class="btn btn-read">RAM Read &rarr; Bus</button>
+        <button id="btnWrite" class="btn btn-write">Bus &rarr; RAM Write</button>
+    </div>
+    <!-- Append this master reset button directly below the row -->
+    <button id="btnResetSubsystem" class="btn btn-reset" style="margin-top: 8px;">Reset Subsystem</button>
+</div>
+
+                <!-- Live Binary Signal Pin Tracker Monitor -->
+                <div class="bus-monitor">
+                    <h4>Active Bus Line States</h4>
+                    <p><strong class="lbl-addr">Address Pins [A₁₅-A₀]:</strong><br><span id="binAddr">0000 0000 0000 0000</span></p>
+                    <p><strong class="lbl-data">Data Pins [D₇-D₀]:</strong><br><span id="binData">0000 0000</span></p>
+                </div>
+            </section>
+
+            <!-- Right Visual Execution Canvas Panel Viewport -->
+            <section class="canvas-panel">
+                <canvas id="busCanvas" width="540" height="420"></canvas>
+            </section>
+        </div>
+    </main>
+
+    <!-- Interactive Memory Dump Modal Layer Component Matrix -->
+    <div id="memoryModal" class="modal-overlay">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2>64KB RAM Core Space Map Dump</h2>
+                <button id="btnCloseModal" class="btn-close">&times;</button>
+            </header>
+            <div class="modal-search-row">
+                <input type="text" id="modalSearch" placeholder="Jump to Address (Hex, e.g. 0A12)..." maxlength="4">
+            </div>
+            <!-- Scrollable Target Destination Matrix Viewport -->
+            <div id="modalRamGrid" class="modal-grid-viewport"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

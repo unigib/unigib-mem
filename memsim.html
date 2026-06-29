@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Memory Bus & Width Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Advanced Memory Width & Bus Simulator</h1>
+        
+        <!-- Hardware Control Dash -->
+        <section class="controls">
+            <div class="control-row">
+                <div class="control-group">
+                    <label for="addressInput">Base Address: </label>
+                    <input type="number" id="addressInput" min="0" max="63" value="0">
+                </div>
+                <div class="control-group">
+                    <label for="widthSelect">Data Width: </label>
+                    <select id="widthSelect">
+                        <option value="1">Byte (1 Byte / 8-bit)</option>
+                        <option value="2">Word (2 Bytes / 16-bit)</option>
+                        <option value="4">DWord (4 Bytes / 32-bit)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="control-row">
+                <div class="control-group">
+                    <label for="valueInput">Data Input (Hex Stream): </label>
+                    <input type="text" id="valueInput" value="AABBCCDD" placeholder="e.g. AA, AABB, AABBCCDD">
+                </div>
+                <button id="writeBtn" class="btn btn-write">Write Bus</button>
+                <button id="pushBtn" class="btn btn-push">Stack Push</button>
+                <button id="clearBtn" class="btn btn-clear">Clear RAM</button>
+            </div>
+        </section>
+
+        <!-- Hardware Address & Data Bus Output Readouts -->
+        <section class="bus-panel">
+            <div class="bus-readout">
+                <strong>Address Bus lines:</strong> 
+                <span id="hexReadout">0x00</span> | <span id="binReadout">0b000000</span>
+            </div>
+            <div class="bus-readout data-bus-active">
+                <strong>Data Bus Readout (Value Output):</strong> 
+                <span id="dataBusHex">0x00</span> | <span id="dataBusDec">0</span> | ASCII: "<span id="dataBusAscii">.</span>"
+            </div>
+        </section>
+
+        <!-- Memory Grid Viewport -->
+        <section id="memoryGrid" class="grid"></section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
