@@ -35,13 +35,34 @@ body {
     border-bottom: 2px solid var(--uni-gold);
     padding-bottom: 18px;
     margin-bottom: 26px;
-    position: relative;
+}
+
+.gibraltar-brand {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.uni-logo {
+    width: 184px;
+    height: 84px;
+    min-width: 84px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.05);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.14);
+}
+
+.uni-logo img {
+    width: 163px;
+    height: auto;
+    display: block;
 }
 
 .brand-badge {
-    position: absolute;
-    top: -5px;
-    right: 0;
     background: linear-gradient(135deg, var(--uni-navy) 0%, #001f4d 100%);
     color: #ffffff;
     border: 1px solid var(--uni-gold);
@@ -51,16 +72,12 @@ body {
     padding: 6px 14px;
     border-radius: 5px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    display: inline-block;
+    margin-bottom: 10px;
 }
 
-.brand-subtext {
-    font-size: 0.85rem !important;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--uni-gold) !important;
-    margin: -14px 0 16px 0 !important;
-    font-weight: 600;
-}
+header h1 { font-size: 1.6rem; margin: 0; color: #38bdf8; }
+header p { font-size: 0.95rem; color: #94a3b8; margin: 6px 0 20px 0; }
 
 header h1 { font-size: 1.6rem; margin: 0; color: #38bdf8; }
 header p { font-size: 0.95rem; color: #94a3b8; margin: 6px 0 20px 0; }
